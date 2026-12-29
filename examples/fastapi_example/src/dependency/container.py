@@ -22,7 +22,7 @@ class InfraProvider(Provider):
     def database(self, client: pymongo.MongoClient) -> Database:
         return client.get_database("compose-example")
 
-    @provide(scope=Scope.REQUEST)
+    @provide
     def uow(self, client: pymongo.MongoClient) -> compose.uow.MongoUnitOfWork:
         return compose.uow.MongoUnitOfWork(client.start_session)
 
