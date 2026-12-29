@@ -13,6 +13,20 @@ from .router import router
 
 
 @router.get(
+    "/v1/users/recent",
+    response_model=compose.schema.CursorListSchema[schema.User],
+    tags=[constants.OpenApiTag.USER],
+    summary="최근 유저 목록 조회 (커서 페이지네이션)",
+)
+def list_recent_users(
+    qry: Annotated[query.ListRecentUsers, Query()],
+    user_repository: UserRepository,
+):
+    result = user_repository.paginate(qry)
+    return compose.schema.CursorListSchema[schema.User].from_result(result)
+
+
+@router.get(
     "/v1/users/{name}",
     response_model=schema.User,
     tags=[constants.OpenApiTag.USER],
@@ -56,20 +70,6 @@ def list_users(
 ):
     result = user_repository.paginate(qry)
     return compose.schema.ListSchema[schema.User].from_result(result)
-
-
-@router.get(
-    "/v1/users/recent",
-    response_model=compose.schema.CursorListSchema[schema.User],
-    tags=[constants.OpenApiTag.USER],
-    summary="최근 유저 목록 조회 (커서 페이지네이션)",
-)
-def list_recent_users(
-    qry: Annotated[query.ListRecentUsers, Query()],
-    user_repository: UserRepository,
-):
-    result = user_repository.paginate(qry)
-    return compose.schema.CursorListSchema[schema.User].from_result(result)
 
 
 @router.post(
