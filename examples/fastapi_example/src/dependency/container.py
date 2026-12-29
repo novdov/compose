@@ -13,7 +13,7 @@ class InfraProvider(Provider):
     @provide
     def mongo_client(self) -> pymongo.MongoClient:
         return pymongo.MongoClient(
-            host="mongodb://admin:admin@db:27017",
+            host="mongodb://db:27017/?replicaSet=rs0",
             tz_aware=True,
             tzinfo=pendulum.UTC,
         )
